@@ -1,0 +1,26 @@
+{
+ "prefill": {
+  "status": "SUCCEEDED",
+  "secs": 58.4,
+  "usd": 0.0019402769839896097,
+  "mem": 654,
+  "rows": 4,
+  "ok": 4
+ },
+ "four sizes": {
+  "status": "SUCCEEDED",
+  "secs": 92.2,
+  "usd": 0.0036716517218185795,
+  "mem": 712,
+  "rows": 4,
+  "ok": 4
+ },
+ "batch": {
+  "status": "SUCCEEDED",
+  "secs": 49.3,
+  "usd": 0.0007491730468206937,
+  "mem": 726,
+  "rows": 12,
+  "ok": 10
+ }
+}

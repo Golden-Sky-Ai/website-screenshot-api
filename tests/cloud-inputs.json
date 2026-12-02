@@ -1,0 +1,52 @@
+[
+ {
+  "urls": [
+   {
+    "url": "https://example.com"
+   },
+   {
+    "url": "https://docs.apify.com/platform"
+   }
+  ],
+  "viewports": [
+   "desktop",
+   "mobile"
+  ]
+ },
+ {
+  "urls": [
+   {
+    "url": "https://apify.com"
+   }
+  ],
+  "viewports": [
+   "desktop",
+   "laptop",
+   "tablet",
+   "mobile"
+  ]
+ },
+ {
+  "urls": [
+   {
+    "url": "https://example.com"
+   },
+   {
+    "url": "https://www.wikipedia.org"
+   },
+   {
+    "url": "https://www.python.org"
+   },
+   {
+    "url": "https://nodejs.org"
+   },
+   {
+    "url": "https://www.bbc.co.uk"
+   }
+  ],
+  "viewports": [
+   "desktop",
+   "mobile"
+  ]
+ }
+]

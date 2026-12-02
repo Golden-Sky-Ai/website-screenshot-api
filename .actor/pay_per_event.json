@@ -1,0 +1,25 @@
+{
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Apify's default start event: a tiny fee per run (covers the first seconds of compute).",
+    "eventPriceUsd": 0.003
+  },
+  "screenshot": {
+    "eventTitle": "Screenshot",
+    "eventDescription": "One screenshot or PDF for one address and one screen size, charged only when the capture succeeds. Blocked sites, 404s, timeouts, refused addresses and empty results are free.",
+    "eventTieredPricingUsd": {
+      "FREE": {
+        "tieredEventPriceUsd": 0.004
+      },
+      "BRONZE": {
+        "tieredEventPriceUsd": 0.004
+      },
+      "SILVER": {
+        "tieredEventPriceUsd": 0.004
+      },
+      "GOLD": {
+        "tieredEventPriceUsd": 0.004
+      }
+    }
+  }
+}

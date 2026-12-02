@@ -1,0 +1,103 @@
+{
+  "title": "Website Screenshot API",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Give it web addresses and screen sizes. You get one screenshot per address and size. Pages that block automated visits, 404s and timeouts are reported and not charged.",
+  "properties": {
+    "urls": {
+      "title": "Web addresses",
+      "type": "array",
+      "description": "Public http(s) pages to capture. Addresses on private networks, social networks, video platforms, search-result pages and AI chat apps are refused.",
+      "editor": "requestListSources",
+      "prefill": [{ "url": "https://example.com" }, { "url": "https://docs.apify.com/platform" }]
+    },
+    "viewports": {
+      "title": "Screen sizes",
+      "type": "array",
+      "description": "Pick several to get all of them from one call: desktop 1920x1080, laptop 1366x768, tablet 820x1180, mobile 390x844 (a phone, with touch and a mobile browser).",
+      "editor": "select",
+      "items": { "type": "string", "enum": ["desktop", "laptop", "tablet", "mobile"], "enumTitles": ["Desktop 1920x1080", "Laptop 1366x768", "Tablet 820x1180", "Mobile 390x844"] },
+      "default": ["desktop"],
+      "prefill": ["desktop", "mobile"]
+    },
+    "format": {
+      "title": "File format",
+      "type": "string",
+      "description": "PNG is lossless, JPEG is smaller, PDF prints the page (A4-width pages are not forced; the screen size sets the page width).",
+      "enum": ["png", "jpeg", "pdf"],
+      "enumTitles": ["PNG", "JPEG", "PDF"],
+      "default": "png"
+    },
+    "jpegQuality": {
+      "title": "JPEG quality",
+      "type": "integer",
+      "description": "1 to 100. Only used when the format is JPEG.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 80
+    },
+    "fullPage": {
+      "title": "Full page",
+      "type": "boolean",
+      "description": "Capture the whole scrolling page, not just the first screen. Pages taller than 16,384 px are cut at that height and marked truncated.",
+      "default": false
+    },
+    "selector": {
+      "title": "Element (CSS selector)",
+      "type": "string",
+      "description": "Capture only the first element matching this selector, for example #pricing or .hero. If nothing matches, the result is an error and is free.",
+      "editor": "textfield"
+    },
+    "waitForSelector": {
+      "title": "Wait for element",
+      "type": "string",
+      "description": "Wait until this selector appears before capturing (single-page apps and dashboards).",
+      "editor": "textfield"
+    },
+    "delaySecs": {
+      "title": "Extra wait (seconds)",
+      "type": "number",
+      "description": "Wait this long after the page has loaded, for animations and late content. 0 to 30.",
+      "minimum": 0,
+      "maximum": 30,
+      "default": 1
+    },
+    "dismissCookieBanners": {
+      "title": "Dismiss cookie banners",
+      "type": "boolean",
+      "description": "Best effort: clicks the accept button of the common consent tools, then hides banners that are still showing. Not every site can be cleared.",
+      "default": true
+    },
+    "darkMode": {
+      "title": "Dark mode",
+      "type": "boolean",
+      "description": "Ask the site for its dark colour scheme (sites that support it will switch).",
+      "default": false
+    },
+    "deviceScaleFactor": {
+      "title": "Pixel density",
+      "type": "integer",
+      "description": "1 is standard, 2 is retina, 3 is high-density phones. Larger values make bigger files.",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 1
+    },
+    "timeoutSecs": {
+      "title": "Timeout per capture (seconds)",
+      "type": "integer",
+      "description": "A capture that takes longer is reported as a timeout and is not charged.",
+      "minimum": 10,
+      "maximum": 120,
+      "default": 45
+    },
+    "maxScreenshots": {
+      "title": "Maximum screenshots in this run",
+      "type": "integer",
+      "description": "Safety cap on addresses times screen sizes. Anything over it is skipped and reported.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100
+    }
+  },
+  "required": ["urls"]
+}

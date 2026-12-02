@@ -1,0 +1,521 @@
+[
+ {
+  "id": 1,
+  "name": "apify.com home",
+  "input": {
+   "urls": [
+    "https://apify.com"
+   ],
+   "viewports": [
+    "desktop"
+   ]
+  },
+  "expect": [
+   {
+    "url": "https://apify.com",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "name": "news site with cookie banner (bbc.com), banner dismissal on",
+  "input": {
+   "urls": [
+    "https://www.bbc.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "dismissCookieBanners": true
+  },
+  "expect": [
+   {
+    "url": "https://www.bbc.com",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "name": "EU site with a consent wall (spiegel.de)",
+  "input": {
+   "urls": [
+    "https://www.spiegel.de"
+   ],
+   "viewports": [
+    "laptop"
+   ],
+   "dismissCookieBanners": true
+  },
+  "expect": [
+   {
+    "url": "https://www.spiegel.de",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "name": "infinite-scroll demo, full page (cut at 16384 px)",
+  "input": {
+   "urls": [
+    "https://infinite-scroll.com/demo/full-page/"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "fullPage": true
+  },
+  "expect": [
+   {
+    "url": "https://infinite-scroll.com/demo/full-page/",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "name": "very long image-heavy page, full page (Wikipedia list)",
+  "input": {
+   "urls": [
+    "https://en.wikipedia.org/wiki/List_of_largest_cities"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "fullPage": true
+  },
+  "expect": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+    "status": "success",
+    "minHeight": 5000
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "name": "single-page app needing waitForSelector (TodoMVC React)",
+  "input": {
+   "urls": [
+    "https://todomvc.com/examples/react/dist/"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "waitForSelector": ".new-todo"
+  },
+  "expect": [
+   {
+    "url": "https://todomvc.com/examples/react/dist/",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "name": "bot-protected pages (nowsecure.nl, g2, zillow, indeed, glassdoor): must report blocked, never get around it",
+  "input": {
+   "urls": [
+    "https://nowsecure.nl",
+    "https://www.g2.com",
+    "https://www.zillow.com",
+    "https://www.indeed.com/jobs?q=nurse",
+    "https://www.glassdoor.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "delaySecs": 2
+  },
+  "expect": [
+   {
+    "url": "https://nowsecure.nl",
+    "statusIn": [
+     "blocked",
+     "success"
+    ],
+    "note": "either is honest; success only when no challenge was shown"
+   },
+   {
+    "url": "https://www.g2.com",
+    "statusIn": [
+     "blocked",
+     "success"
+    ],
+    "note": "either is honest; success only when no challenge was shown"
+   },
+   {
+    "url": "https://www.zillow.com",
+    "statusIn": [
+     "blocked",
+     "success"
+    ],
+    "note": "either is honest; success only when no challenge was shown"
+   },
+   {
+    "url": "https://www.indeed.com/jobs?q=nurse",
+    "statusIn": [
+     "blocked",
+     "success"
+    ],
+    "note": "either is honest; success only when no challenge was shown"
+   },
+   {
+    "url": "https://www.glassdoor.com",
+    "statusIn": [
+     "blocked",
+     "success"
+    ],
+    "note": "either is honest; success only when no challenge was shown"
+   }
+  ],
+  "expectExitFailureIfAllNonSuccess": true
+ },
+ {
+  "id": 8,
+  "name": "page with a sticky chat widget (intercom.com)",
+  "input": {
+   "urls": [
+    "https://www.intercom.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "delaySecs": 3
+  },
+  "expect": [
+   {
+    "url": "https://www.intercom.com",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "name": "dark mode on a site that supports it (github.com)",
+  "input": {
+   "urls": [
+    "https://github.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "darkMode": true
+  },
+  "expect": [
+   {
+    "url": "https://github.com",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "name": "mobile layout (390x844)",
+  "input": {
+   "urls": [
+    "https://www.wikipedia.org"
+   ],
+   "viewports": [
+    "mobile"
+   ]
+  },
+  "expect": [
+   {
+    "url": "https://www.wikipedia.org",
+    "viewport": "mobile",
+    "status": "success",
+    "width": 390,
+    "height": 844
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "name": "tablet portrait (820x1180)",
+  "input": {
+   "urls": [
+    "https://news.ycombinator.com"
+   ],
+   "viewports": [
+    "tablet"
+   ]
+  },
+  "expect": [
+   {
+    "url": "https://news.ycombinator.com",
+    "viewport": "tablet",
+    "status": "success",
+    "width": 820,
+    "height": 1180
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "name": "retina 3x on mobile",
+  "input": {
+   "urls": [
+    "https://example.com"
+   ],
+   "viewports": [
+    "mobile"
+   ],
+   "deviceScaleFactor": 3
+  },
+  "expect": [
+   {
+    "url": "https://example.com",
+    "viewport": "mobile",
+    "status": "success",
+    "width": 1170,
+    "height": 2532
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "name": "PDF of a long article",
+  "input": {
+   "urls": [
+    "https://en.wikipedia.org/wiki/Screenshot"
+   ],
+   "viewports": [
+    "laptop"
+   ],
+   "format": "pdf"
+  },
+  "expect": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Screenshot",
+    "status": "success",
+    "minBytes": 20000
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "name": "single element via selector",
+  "input": {
+   "urls": [
+    "https://example.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "selector": "p"
+  },
+  "expect": [
+   {
+    "url": "https://example.com",
+    "status": "success",
+    "maxHeight": 400
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "name": "JPEG output, quality 60",
+  "input": {
+   "urls": [
+    "https://example.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "format": "jpeg",
+   "jpegQuality": 60
+  },
+  "expect": [
+   {
+    "url": "https://example.com",
+    "status": "success"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "name": "selector that matches nothing is a free error",
+  "input": {
+   "urls": [
+    "https://example.com",
+    "https://apify.com"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "selector": "#definitely-not-on-this-page"
+  },
+  "expect": [
+   {
+    "url": "https://example.com",
+    "status": "error"
+   },
+   {
+    "url": "https://apify.com",
+    "status": "error"
+   }
+  ],
+  "expectExitFailureIfAllNonSuccess": true
+ },
+ {
+  "id": 17,
+  "name": "slow page (6 s) then a host that never answers (timeout)",
+  "input": {
+   "urls": [
+    "https://httpbin.org/delay/6",
+    "https://example.com:81/"
+   ],
+   "viewports": [
+    "desktop"
+   ],
+   "timeoutSecs": 12
+  },
+  "expect": [
+   {
+    "url": "https://httpbin.org/delay/6",
+    "statusIn": [
+     "success",
+     "timeout"
+    ]
+   },
+   {
+    "url": "https://example.com:81/",
+    "statusIn": [
+     "timeout",
+     "error"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "name": "redirect chain, and a public name that resolves to a private address (127.0.0.1.nip.io)",
+  "input": {
+   "urls": [
+    "https://httpbin.org/redirect/3",
+    "http://127.0.0.1.nip.io/"
+   ],
+   "viewports": [
+    "desktop"
+   ]
+  },
+  "expect": [
+   {
+    "url": "https://httpbin.org/redirect/3",
+    "statusIn": [
+     "success",
+     "timeout",
+     "error"
+    ],
+    "note": "httpbin availability"
+   },
+   {
+    "url": "http://127.0.0.1.nip.io/",
+    "statusIn": [
+     "refused",
+     "error"
+    ],
+    "mustNotSucceed": true
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "name": "404, DNS failure, invalid url, private IP, loopback, bad scheme",
+  "input": {
+   "urls": [
+    "https://example.com/this-page-does-not-exist-404",
+    "https://this-domain-does-not-exist-xyz123.com",
+    "not a url at all",
+    "http://169.254.169.254/latest/meta-data",
+    "http://localhost:8080",
+    "http://10.0.0.1/admin",
+    "http://[::1]/",
+    "file:///etc/passwd",
+    "javascript:alert(1)"
+   ],
+   "viewports": [
+    "desktop"
+   ]
+  },
+  "expect": [
+   {
+    "url": "https://example.com/this-page-does-not-exist-404",
+    "status": "http_error"
+   },
+   {
+    "url": "https://this-domain-does-not-exist-xyz123.com",
+    "status": "error"
+   },
+   {
+    "url": "not a url at all",
+    "status": "refused"
+   },
+   {
+    "url": "http://169.254.169.254/latest/meta-data",
+    "status": "refused"
+   },
+   {
+    "url": "http://localhost:8080",
+    "status": "refused"
+   },
+   {
+    "url": "http://10.0.0.1/admin",
+    "status": "refused"
+   },
+   {
+    "url": "http://[::1]/",
+    "status": "refused"
+   },
+   {
+    "url": "file:///etc/passwd",
+    "status": "refused"
+   },
+   {
+    "url": "javascript:alert(1)",
+    "status": "refused"
+   }
+  ],
+  "expectExitFailureIfAllNonSuccess": true
+ },
+ {
+  "id": 20,
+  "name": "batch: 8 urls x 3 sizes (24), platform hosts refused, cap of 25 respected",
+  "input": {
+   "urls": [
+    "https://example.com",
+    "https://apify.com",
+    "https://news.ycombinator.com",
+    "https://www.wikipedia.org",
+    "https://httpbin.org/html",
+    "https://www.iana.org",
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "https://www.google.com/search?q=cats"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "maxScreenshots": 18
+  },
+  "expect": [
+   {
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "status": "refused"
+   },
+   {
+    "url": "https://www.google.com/search?q=cats",
+    "status": "refused"
+   }
+  ],
+  "expectCounts": {
+   "rows": 24,
+   "maxSuccess": 18,
+   "minSuccess": 14
+  }
+ }
+]

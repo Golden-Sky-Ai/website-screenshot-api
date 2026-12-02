@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "title": "Screenshot results",
+  "views": {
+    "overview": {
+      "title": "Screenshots",
+      "transformation": { "fields": ["url", "viewport", "status", "message", "imageUrl", "width", "height", "bytes", "httpStatus", "finalUrl", "title", "charged", "capturedAt"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "viewport": { "label": "Size", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "message": { "label": "Message", "format": "text" },
+          "imageUrl": { "label": "Image", "format": "link" },
+          "width": { "label": "Width", "format": "number" },
+          "height": { "label": "Height", "format": "number" },
+          "bytes": { "label": "Bytes", "format": "number" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "title": { "label": "Page title", "format": "text" },
+          "charged": { "label": "Charged", "format": "boolean" },
+          "capturedAt": { "label": "Captured", "format": "date" }
+        }
+      }
+    }
+  }
+}

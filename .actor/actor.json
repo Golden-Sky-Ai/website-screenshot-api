@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "website-screenshot-api",
+  "title": "Website Screenshot API: Full Page, Mobile & Desktop",
+  "version": "0.1",
+  "buildTag": "latest",
+  "description": "Capture any URL as PNG, JPEG or PDF with device sizes, dark mode, cookie-banner handling and full-page. One call can return mobile, tablet and desktop. Failed captures are free.",
+  "seoTitle": "Website Screenshot API: Full Page & Mobile",
+  "seoDescription": "Take website screenshots as PNG, JPEG or PDF: full page, element, mobile, tablet, laptop and desktop in one call, dark mode, cookie banners dismissed. You only pay for captures that succeed.",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "SEO_TOOLS",
+    "AUTOMATION"
+  ],
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 2048,
+  "maxMemoryMbytes": 4096,
+  "usesStandbyMode": false,
+  "changelog": "../CHANGELOG.md"
+}

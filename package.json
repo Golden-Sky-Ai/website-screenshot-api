@@ -1,0 +1,14 @@
+{
+  "name": "website-screenshot",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Website screenshot API: several screen sizes per call, failed captures free.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.js", "test": "node tests/run_tests.js" },
+  "dependencies": {
+    "apify": "^3.5.0",
+    "crawlee": "^3.13.0",
+    "playwright": "*"
+  }
+}
