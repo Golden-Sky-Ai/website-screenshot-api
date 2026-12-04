@@ -70,6 +70,12 @@ console.log(items);
 
 ---
 
+## Guides
+
+- [Full Page Screenshot API](guides/full-page-screenshot-api.md)
+
+---
+
 # Website Screenshot API: full page, mobile and desktop in one call
 
 **Give it web addresses. Get back a screenshot of each one at desktop, laptop, tablet and phone size, from a single run.** PNG, JPEG or PDF. Full page or one element. Dark mode. Cookie banners dismissed. Every result comes with the image link, the pixel size, the final address after redirects and the page title.
