@@ -72,6 +72,7 @@ console.log(items);
 
 ## Guides
 
+- [Bulk Website Screenshots: Capture Hundreds of Sites in One Run](guides/bulk-website-screenshots.md)
 - [Full Page Screenshot API](guides/full-page-screenshot-api.md)
 - [Website Screenshot API for Python](guides/website-screenshot-api-python.md)
 
