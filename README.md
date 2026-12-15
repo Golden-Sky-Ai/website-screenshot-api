@@ -74,6 +74,7 @@ console.log(items);
 
 - [Bulk Website Screenshots: Capture Hundreds of Sites in One Run](guides/bulk-website-screenshots.md)
 - [Full Page Screenshot API](guides/full-page-screenshot-api.md)
+- [Mobile Screenshot of a Website API: One Call, Phone-Size Image](guides/mobile-screenshot-of-website.md)
 - [Website Screenshot API for Python](guides/website-screenshot-api-python.md)
 
 ---
