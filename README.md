@@ -76,6 +76,7 @@ console.log(items);
 - [Full Page Screenshot API](guides/full-page-screenshot-api.md)
 - [Mobile Screenshot of a Website API: One Call, Phone-Size Image](guides/mobile-screenshot-of-website.md)
 - [Website Screenshot API for Python](guides/website-screenshot-api-python.md)
+- [Website to PDF API: save web pages as PDFs with one call](guides/website-to-pdf-api.md)
 
 ---
 
